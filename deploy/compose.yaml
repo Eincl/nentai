@@ -1,0 +1,68 @@
+# Canonical Compose source for nentai (personal hitomi.la viewer). Build apps/nentai, then start with
+# --no-build. Route: bootstrap/traefik/dynamic/nentai.yaml.
+# State (SQLite) and the image cache live in apps/nentai/data, which must exist before start
+# (create_host_path: false). The app re-checks the oauth2-proxy session on every request.
+name: nentai
+
+services:
+  nentai:
+    image: nentai:20261127-v7
+    pull_policy: never
+    build:
+      context: /home/ubuntu/docker/apps/nentai
+      dockerfile: Dockerfile
+    user: "1001:1001"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cpus: "1.0"
+    mem_limit: 512m
+    pids_limit: 128
+    environment:
+      NENTAI_DATA: /app/data
+      NENTAI_CACHE_MAX_GB: "3"
+      NENTAI_PUBLIC_HOST: nentai.nclu.de
+      NENTAI_AUTH_CHECK_URL: http://oauth2_proxy:4180/oauth2/auth
+      NENTAI_ALLOWED_EMAILS_FILE: /run/config/allowed_emails
+    volumes:
+      - type: bind
+        source: /home/ubuntu/docker/apps/nentai/data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/ubuntu/docker/data/oauth2-proxy/allowed_emails.txt
+        target: /run/config/allowed_emails
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    expose:
+      - "8780"
+    networks:
+      - proxy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8780/healthz', timeout=2)"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: proxy

@@ -1,0 +1,19 @@
+# DRAFT — not applied. On approval, copy to /home/ubuntu/docker/bootstrap/traefik/dynamic/nentai.yaml.
+# nentai: existing wildcard TLS (*.nclu.de) and Google OAuth protection via protected@file.
+http:
+  routers:
+    nentai:
+      rule: Host(`nentai.nclu.de`)
+      entryPoints:
+        - websecure
+      middlewares:
+        - protected@file
+      service: nentai
+      tls: {}
+
+  services:
+    nentai:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://nentai:8780

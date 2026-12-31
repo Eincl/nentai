@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121316">
+<title>nentai</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="topbar">
+  <a class="brand" href="#/">nentai</a>
+  <form id="searchform" autocomplete="off">
+    <input id="q" type="search" placeholder="검색: female:glasses artist:abc -tag:x a|b" enterkeyhint="search" spellcheck="false" autocapitalize="off">
+    <ul id="suggest" hidden></ul>
+  </form>
+  <nav id="nav">
+    <a href="#/" data-nav="search" title="검색">검색</a>
+    <a href="#/favorites" data-nav="favorites" title="즐겨찾기">즐겨찾기</a>
+    <a href="#/history" data-nav="history" title="기록">기록</a>
+    <a href="#/watch" data-nav="watch" title="와치리스트">와치<span id="watchbadge" hidden></span></a>
+    <a href="#/settings" data-nav="settings" title="설정">설정</a>
+  </nav>
+</header>
+<main id="view"></main>
+<div id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

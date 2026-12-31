@@ -1,0 +1,21 @@
+nentai — personal hitomi.la web viewer
+
+nentai is derived in part from Pupil (https://codeberg.org/pupil/Pupil) by tom5079:
+
+- nentai/hitomi/ (HTTP client, gg.js, image URLs, nozomi and b-tree search) ports
+  app/.../hitomi/{HitomiClient,common,galleries,galleryblock,search,results}.kt,
+  Copyright 2019 tom5079, Apache License 2.0.
+- nentai/query.py ports the query tree and id-set evaluation of
+  app/.../hitomi/{SearchQuery,IdSet}.kt, GNU GPL v3.
+- The watch check in nentai/store.py follows app/.../util/Watchlist.kt, GNU GPL v3.
+
+Because GPL-3.0 code is included, nentai as a whole is licensed GPL-3.0-or-later if it is
+ever distributed. It is built for personal use on a private server; running it there does
+not distribute it. No Pupil UI code or assets were used.
+
+The translation sidecar (ocr/) runs third-party models, downloaded at image build time:
+
+- comic-text-detector by dmMaze (https://github.com/dmMaze/comic-text-detector), GNU GPL v3,
+  as the ONNX export published with manga-image-translator release beta-0.3.
+- manga-ocr by Maciej Budyś (https://github.com/kha-white/manga-ocr), Apache License 2.0,
+  model kha-white/manga-ocr-base. ocr/server.py follows its inference and text clean-up steps.
